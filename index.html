@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Code Workshop</title>
+    <meta
+      name="description"
+      content="Create branded QR codes for links, Wi-Fi, email, and plain text."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">New app</p>
+          <h1>QR Code Workshop</h1>
+          <p class="hero-text">
+            Generate QR codes for websites, Wi-Fi access, email actions, and plain text in one focused workspace.
+          </p>
+        </div>
+        <div class="hero-card">
+          <p>Live output</p>
+          <strong id="hero-summary">Website QR ready</strong>
+          <span>Color, size, and margin controls update the preview instantly.</span>
+        </div>
+      </section>
+
+      <main class="app-grid">
+        <section class="panel controls-panel">
+          <div class="panel-header">
+            <p class="eyebrow">Build</p>
+            <h2>Choose a QR type</h2>
+          </div>
+
+          <div class="mode-switch" id="mode-switch" role="tablist" aria-label="QR code type">
+            <button class="mode-chip active" type="button" data-mode="url" aria-pressed="true">Website</button>
+            <button class="mode-chip" type="button" data-mode="text" aria-pressed="false">Text</button>
+            <button class="mode-chip" type="button" data-mode="email" aria-pressed="false">Email</button>
+            <button class="mode-chip" type="button" data-mode="wifi" aria-pressed="false">Wi-Fi</button>
+          </div>
+
+          <form id="qr-form" class="form-stack">
+            <div class="field-group mode-panel active" data-panel="url">
+              <label class="field">
+                <span>Website URL</span>
+                <input id="url-input" name="url" type="url" placeholder="https://example.com" />
+              </label>
+            </div>
+
+            <div class="field-group mode-panel" data-panel="text" hidden>
+              <label class="field">
+                <span>Text content</span>
+                <textarea id="text-input" name="text" rows="5" placeholder="Type the message you want encoded"></textarea>
+              </label>
+            </div>
+
+            <div class="field-group mode-panel" data-panel="email" hidden>
+              <label class="field">
+                <span>Email address</span>
+                <input id="email-address" name="emailAddress" type="email" placeholder="hello@example.com" />
+              </label>
+              <label class="field">
+                <span>Subject</span>
+                <input id="email-subject" name="emailSubject" type="text" placeholder="Project update" />
+              </label>
+              <label class="field">
+                <span>Message</span>
+                <textarea id="email-body" name="emailBody" rows="4" placeholder="Write the email body"></textarea>
+              </label>
+            </div>
+
+            <div class="field-group mode-panel" data-panel="wifi" hidden>
+              <label class="field">
+                <span>Network name</span>
+                <input id="wifi-ssid" name="wifiSsid" type="text" placeholder="Office Wi-Fi" />
+              </label>
+              <label class="field">
+                <span>Password</span>
+                <input id="wifi-password" name="wifiPassword" type="text" placeholder="Password" />
+              </label>
+              <label class="field">
+                <span>Security</span>
+                <select id="wifi-security" name="wifiSecurity">
+                  <option value="WPA">WPA/WPA2</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">Open network</option>
+                </select>
+              </label>
+              <label class="toggle-field">
+                <input id="wifi-hidden" name="wifiHidden" type="checkbox" />
+                <span>Hidden network</span>
+              </label>
+            </div>
+
+            <div class="options-grid">
+              <label class="field">
+                <span>Size</span>
+                <input id="size-input" name="size" type="range" min="180" max="800" step="20" value="320" />
+                <small id="size-value">320 px</small>
+              </label>
+              <label class="field">
+                <span>Margin</span>
+                <select id="margin-input" name="margin">
+                  <option value="1">Tight</option>
+                  <option value="2" selected>Balanced</option>
+                  <option value="4">Wide</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Dark color</span>
+                <input id="dark-input" name="dark" type="color" value="#0c1b33" />
+              </label>
+              <label class="field">
+                <span>Light color</span>
+                <input id="light-input" name="light" type="color" value="#f7f4ea" />
+              </label>
+            </div>
+
+            <div class="button-row">
+              <button id="generate-button" class="primary-button" type="submit">Generate QR code</button>
+              <button id="save-button" class="secondary-button" type="button">Save to recent</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="panel-header">
+            <p class="eyebrow">Preview</p>
+            <h2>Download-ready output</h2>
+          </div>
+
+          <div class="preview-stage">
+            <img id="qr-preview" alt="Generated QR code preview" />
+          </div>
+
+          <div class="preview-meta">
+            <p id="payload-label">https://example.com</p>
+            <a id="download-link" class="primary-button" download="qr-code.png">Download PNG</a>
+          </div>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="panel-header">
+            <p class="eyebrow">Recent</p>
+            <h2>Saved codes</h2>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
