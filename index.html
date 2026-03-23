@@ -94,7 +94,17 @@
               </label>
             </div>
 
-            <div class="options-grid">
+          <div class="style-picker">
+            <span class="style-label">Style preset</span>
+            <div class="style-switch" id="style-switch" role="tablist" aria-label="QR code style">
+              <button class="style-chip active" type="button" data-style="classic" aria-pressed="true">Classic</button>
+              <button class="style-chip" type="button" data-style="rounded" aria-pressed="false">Rounded</button>
+              <button class="style-chip" type="button" data-style="dots" aria-pressed="false">Dots</button>
+              <button class="style-chip" type="button" data-style="ticket" aria-pressed="false">Ticket</button>
+            </div>
+          </div>
+
+          <div class="options-grid">
               <label class="field">
                 <span>Size</span>
                 <input id="size-input" name="size" type="range" min="180" max="800" step="20" value="320" />
@@ -132,7 +142,7 @@
           </div>
 
           <div class="preview-stage">
-            <img id="qr-preview" alt="Generated QR code preview" />
+            <canvas id="qr-preview" aria-label="Generated QR code preview"></canvas>
           </div>
 
           <div class="preview-meta">
@@ -151,6 +161,7 @@
       </main>
     </div>
 
+    <script src="./node_modules/qrcode-generator/qrcode.js"></script>
     <script type="module" src="./app.js"></script>
   </body>
 </html>

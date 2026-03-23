@@ -126,6 +126,7 @@ body {
 }
 
 .mode-chip,
+.style-chip,
 .primary-button,
 .secondary-button {
   border: none;
@@ -144,9 +145,32 @@ body {
   font-weight: 700;
 }
 
-.mode-chip.active {
+.mode-chip.active,
+.style-chip.active {
   background: var(--ink);
   color: #fff;
+}
+
+.style-picker {
+  display: grid;
+  gap: 10px;
+}
+
+.style-label {
+  font-weight: 700;
+}
+
+.style-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.style-chip {
+  padding: 10px 14px;
+  background: rgba(16, 32, 60, 0.08);
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .form-stack,
@@ -240,7 +264,8 @@ input[type="range"] {
 
 .primary-button:hover,
 .secondary-button:hover,
-.mode-chip:hover {
+.mode-chip:hover,
+.style-chip:hover {
   transform: translateY(-1px);
 }
 
